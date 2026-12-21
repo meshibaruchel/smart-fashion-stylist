@@ -8,9 +8,6 @@ jobs:
   test:
     timeout-minutes: 10
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: smart-fashion-main
     container:
       image: mcr.microsoft.com/playwright:v1.57.0-noble
     steps:
@@ -29,4 +26,4 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: smart-fashion-main/playwright-report/
+          path: playwright-report/
