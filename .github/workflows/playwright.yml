@@ -25,10 +25,16 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Run pytest
-        run: pytest -v
+        run: |
+          python server.py &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
 
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: pytest-report
-          path: smart-fashion-main/report.html
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:8080/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          pytest -v
