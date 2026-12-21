@@ -1,6 +1,9 @@
 import json
 import sqlite3
 import os
+import hashlib
+import hmac
+import secrets
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 # הסרנו: from cgi import FieldStorage - אין צורך יותר כי אנחנו שולחים JSON
@@ -9,6 +12,32 @@ from urllib.parse import urlparse, parse_qs
 # עדכון הנתיב לשימוש ב-database2.db
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "database2.db") 
+
+
+# ------------------------------------------------
+# Password hashing (passwords are never stored as plain text)
+# ------------------------------------------------
+HASH_ITERATIONS = 200_000
+
+def hash_password(password):
+    """Return 'salt$hash'. A random salt makes equal passwords look different."""
+    salt = secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac(
+        "sha256", password.encode("utf-8"), bytes.fromhex(salt), HASH_ITERATIONS
+    ).hex()
+    return f"{salt}${digest}"
+
+def check_password(password, stored):
+    """Compare a typed password with the stored value."""
+    if "$" not in stored:
+        # Old accounts that were saved as plain text before hashing was added
+        return hmac.compare_digest(password, stored)
+    salt, digest = stored.split("$", 1)
+    new_digest = hashlib.pbkdf2_hmac(
+        "sha256", password.encode("utf-8"), bytes.fromhex(salt), HASH_ITERATIONS
+    ).hex()
+    return hmac.compare_digest(new_digest, digest)
+
 
 class MyServer(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -187,7 +216,7 @@ class MyServer(BaseHTTPRequestHandler):
 
                 # הוספת משתמש חדש
                 c.execute("INSERT INTO users (username, email, password, gender) VALUES (?, ?, ?, ?)",
-                          (username, email, password, gender))
+                          (username, email, hash_password(password), gender))
                 
                 conn.commit()
                 conn.close()
@@ -239,9 +268,10 @@ class MyServer(BaseHTTPRequestHandler):
                 c = conn.cursor()
 
                 # חיפוש משתמש לפי אימייל וסיסמה
-                c.execute("SELECT username FROM users WHERE email=? AND password=?", (email, password))
-                user = c.fetchone()
+                c.execute("SELECT username, password FROM users WHERE email=?", (email,))
+                row = c.fetchone()
                 conn.close()
+                user = row if (row and check_password(password, row[1])) else None
 
                 if user:
                     username = user[0]
@@ -339,9 +369,11 @@ class MyServer(BaseHTTPRequestHandler):
 # --- הפעלת השרת ---
 if __name__ == "__main__":
     print("=" * 50)
-    print("Server running at http://localhost:8080")
+    HOST = "0.0.0.0"                         # accept connections from outside the container
+    PORT = int(os.environ.get("PORT", 8080))  # hosting services tell us the port via PORT
+    print(f"Server running at http://localhost:{PORT}")
     print("=" * 50)
-    webServer = HTTPServer(("localhost", 8080), MyServer)
+    webServer = HTTPServer((HOST, PORT), MyServer)
     try:
         webServer.serve_forever()
     except KeyboardInterrupt:
