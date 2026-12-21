@@ -1,0 +1,416 @@
+/*
+====================================
+  עיצוב גלובלי - צבעים וטקסט
+  מבטא ראשי: לבן זוהר (#F0F0F0)
+====================================
+*/
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* פונט מעט יותר מודרני */
+    background: #111; /* רקע כהה נקי */
+    color: #f0f0f0; /* צבע טקסט בהיר ונוח לקריאה */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+header {
+    /* הופך את ה-Header לשקוף חלקית (Blur) */
+    backdrop-filter: blur(10px);
+    background: rgba(34, 34, 34, 0.9); 
+    padding: 15px 20px; 
+    border-bottom: 1px solid #444; /* הפרדה עדינה בגוון כהה */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 300; 
+    letter-spacing: 1px;
+    color: #f0f0f0; /* הכותרת לבנה */
+}
+
+/* כפתור מועדפים משופר */
+#show-favorites-btn {
+    background: #333;
+    border: 1px solid #555;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+#show-favorites-btn:hover {
+    background: #444;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3); /* זוהר לבן עדין */
+}
+
+/*
+====================================
+  סינון (Filters) - מודרני ושקוף
+====================================
+*/
+.filters form {
+    /* השינויים הקריטיים למראה השקוף והמודרני */
+    background: rgba(240, 240, 240, 0.9);
+    backdrop-filter: blur(8px); /* אפקט זכוכית חלבית */
+    
+    display: flex;
+    gap: 25px; /* מרווחים גדולים יותר בין הפילטרים */
+    flex-wrap: wrap;
+    padding: 30px 20px; /* ריווח נדיב יותר */
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end; /* יישור טוב יותר לשדות */
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* צל חזק יותר */
+}
+
+.filters label {
+    color: #333; /* אפור כהה מאוד, נראה היטב על רקע לבן */  
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95em;
+    font-weight: 500;
+}
+
+.filters select,
+.filters input {
+    padding: 12px 10px; /* פדינג גדול יותר לשדה */
+    border-radius: 8px; /* פינות עגולות יותר */
+    
+    /* רקע שקוף למחצה בתוך השדה */
+    background: rgba(10, 10, 10, 0.6); 
+    border: 1px solid rgba(255, 255, 255, 0.2); /* בורדר לבן שקוף */
+    
+    color: white;
+    font-size: 16px; /* פונט גדול יותר */
+    min-width: 160px; /* רוחב מינימלי מעט גדול יותר */
+    margin-top: 8px; /* מרווח גדול יותר מהלייבל */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.filters select:focus,
+.filters input:focus {
+    border-color: #fff; 
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); /* זוהר לבן בפוקוס */
+    outline: none;
+}
+
+/*
+====================================
+  כפתורים (כללי)
+====================================
+*/
+button {
+    /* עיצוב כפתור כהה עם טקסט לבן בולט */
+    background: #333; 
+    border: 1px solid #555;
+    padding: 10px 25px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600; 
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background-color: #444; /* כהה יותר בריחוף */
+    transform: translateY(-2px); 
+    /* זוהר לבן חזק בריחוף */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4); 
+}
+
+.item-card button:active {
+    background-color: #222; 
+    transform: scale(0.98); 
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/*
+====================================
+  כפתור התחברות (LOGIN) - עיצוב חדש
+====================================
+*/
+#show-login-modal-btn {
+    /* עיצוב בסיסי של כפתור כהה */
+ background: #333;
+ border: 1px solid #555;
+color: white;
+ padding: 8px 15px; /* דומה לכפתור המועדפים */
+ border-radius: 6px;
+ transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+ font-size: 0.9em;
+ font-weight: 600;
+}
+
+#show-login-modal-btn:hover {
+ background: #444;
+ /* אפקט ריחוף עדין יותר, דומה לשאר הכפתורים */
+ box-shadow: 0 0 5px rgba(255, 255, 255, 0.3); 
+ transform: none; /* ביטול ההגדלה שהייתה לאייקון */
+}
+
+/* כפתור התנתקות (מעוצב) */
+#logout-btn {
+    background: #cc3333; /* צבע אזהרה אדום */
+    padding: 5px 10px;
+    margin: 0;
+}
+
+#logout-btn:hover {
+    background: #a92a2a;
+    transform: none;
+    box-shadow: none;
+}
+
+#logged-in-username {
+    color: white; /* שם משתמש בלבן בולט */
+    font-weight: 600;
+    font-size: 1.1em;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* זוהר קל על שם המשתמש */
+}
+
+/*
+====================================
+  כרטיסי תוצאות (Results)
+====================================
+*/
+.type-group {
+    background: #1c1c1c;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 1200px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.type-group h2 {
+    margin-top: 0;
+    color: #f0f0f0; /* כותרת לבנה */
+    border-bottom: 1px solid #f0f0f0; /* קו הפרדה לבן דק */
+    padding-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.item-card {
+    background: #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column; 
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    /* זוהר לבן חלש בריחוף */
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15); 
+}
+
+.item-card img {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover;
+    background: #333;
+}
+
+/* כותרת הפריט */
+.item-card h3 {
+    margin: 15px 10px 5px 10px;
+    font-size: 17px;
+    color: #fff;
+    text-align: center;
+}
+
+/* ***** תיקון אחידות קריטי: flex-grow: 1 ***** */
+.item-card .details {
+    margin: 0 10px 10px 10px;
+    font-size: 14px;
+    color: #aaa;
+    text-align: center;
+    
+    /* מאלץ את האלמנט לגדול ולמלא את כל החלל הריק */
+    flex-grow: 1; 
+    
+    /* הופך את הדיב ל-Flex בפני עצמו כדי ליישר את הטקסט למעלה */
+    display: flex; 
+    align-items: flex-start; /* הטקסט מתחיל מהחלק העליון */
+    justify-content: center; /* יישור הטקסט למרכז האופקי */
+    padding-top: 5px;
+}
+/* ****************************************************** */
+
+
+/* כפתור המועדפים: נדחף לתחתית באופן אוטומטי ע"י ה-flex-grow: 1 של האלמנט שמעליו */
+.item-card button {
+    margin: 15px;
+    margin-top: auto; 
+    align-self: center;
+    width: calc(100% - 30px);
+}
+
+
+#results p {
+    text-align: center;
+    padding: 60px;
+    font-size: 1.1em;
+    color: #888;
+}
+
+/*
+====================================
+  Modal / טפסי התחברות
+====================================
+*/
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #222; 
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    text-align: center;
+    border-top: 3px solid #f0f0f0; /* נגיעה לבנה זוהרת */
+}
+
+.modal-content h2 {
+    color: #f0f0f0;
+    font-weight: 300;
+}
+
+.modal-content h3 {
+    color: #f0f0f0;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.close-btn {
+    color: #fff;
+    float: right;
+    font-size: 32px;
+    font-weight: normal;
+    transition: color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #f0f0f0; /* לבן זוהר */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#register-form input, 
+#register-form select,
+#login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #111;
+    color: white;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#register-form input:focus, 
+#register-form select:focus,
+#login-form input:focus {
+    border-color: #f0f0f0; /* לבן בפוקוס */
+    outline: none;
+}
+
+#register-form button, #login-form button {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+.weather-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+    background: rgba(125, 19, 232, 0.15);
+    border-radius: 10px;
+    color: black;
+    font-weight: bold;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(8, 0, 0, 0.25);
+}
+
+.weather-box span {
+    font-size: 1.1rem;
+}
+
+/* --- עיצוב טופס העלאה (Upload) --- */
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content label {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #999;
+}
+
+#upload-form input[type="file"] {
+    padding: 10px;
+    border: 1px solid #444;
+    background: #222;
+    color: #f0f0f0;
+    border-radius: 6px;
+}
+
+#upload-form button {
+    background: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-size: 1.1em;
+    transition: background 0.3s;
+}
+
+#upload-form button:hover {
+    background: #45a049;
+}
