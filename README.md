@@ -8,7 +8,7 @@ A responsive full-stack web application that recommends outfits based on live we
 
 | Main Dashboard (`index.html`) | Landing Screen (`open.html`) |
 | :---: | :---: |
-| ![Smart Fashion Stylist Dashboard](assets/result2.jpeg) | ![Smart Fashion Stylist Landing](assets/result1.jpeg) |
+| ![Smart Fashion Stylist Dashboard](result2.jpeg) | ![Smart Fashion Stylist Landing](result1.jpeg) |
 
 ## Key Features
 - **Weather & Event Recommendations:** Combines event selection and live weather data (**Open-Meteo REST API**) to suggest appropriate garments.
