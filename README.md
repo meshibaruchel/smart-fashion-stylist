@@ -3,7 +3,7 @@ Live website: [https://smart-fashion-stylist.onrender.com](https://smart-fashion
 
 A web app that recommends what to wear by **event**, **season**, **weather** and **color**. Built as a team project (4 students) in the Software Engineering course, using Agile/Scrum in Azure DevOps.
 
-[![Demo video](result1.jpeg)](https://youtu.be/FJtbcUmON60))
+[![Demo video](result1.jpeg)](https://youtu.be/6OrEuQxG38A))
 
 ## Features
 - Register, log in, log out
