@@ -4,8 +4,7 @@ import sqlite3
 conn = sqlite3.connect("database2.db")
 c = conn.cursor()
 
-# מחיקת טבלה ישנה
-c.execute("DROP TABLE IF EXISTS garments")
+
 
 # יצירת טבלה חדשה עם עמודת תמונות
 c.execute("""
@@ -35,8 +34,11 @@ items = [
      "https://static.zara.net/assets/public/0460/7a1b/dbbd4f41b1c1/7e2b6af474e0/03666052606-a1/03666052606-a1.jpg?ts=1763723088494&w=380"),
     ("חולצת אוברסייז נשפכת בהירה", "top", "light blue", "spring", "casual", "nice",
      "https://static.zara.net/assets/public/767d/f500/3b1d4fa486f9/102773fbd9d1/08522118717-a1/08522118717-a1.jpg?ts=1758815446498&w=380"),
+    ("חולצת משי קרם עם צווארון וולאן", "top", "cream", "spring", "party", "nice",
+     "/assets/cream-ruffle-blouse.jpeg"),
+    ("חולצת סאטן מכופתרת ירוק זית", "top", "green", "autumn", "work", "nice",
+     "/assets/olive-satin-shirt.jpeg"),
 
-    
     # מכנסיים
     ("ג'ינס שחור", "bottom", "black", "winter", "casual", "cold", 
      "https://static.zara.net/assets/public/293e/3922/d7154440bc12/2101c7cc335d/04391414800-e1/04391414800-e1.jpg?ts=1739529370691&w=352&f=auto"),
@@ -77,11 +79,10 @@ items = [
      "https://static.zara.net/assets/public/f495/ac5f/83a1422abd63/1fffe174c99b/05029198715-p/05029198715-p.jpg?ts=1758618983432&w=1024"),
     ("שמלת אפרסק עם שרוולי פעמון", "dress", "light pink", "autumn", "party", "nice",
      "https://static.zara.net/assets/public/aacb/01f8/961e48159002/fc3e6fe4aa68/03897096713-a2/03897096713-a2.jpg?ts=1753806679993&w=380"),
-   # ("שמלה כחולה זורמת עם שרוולים ארוכים", "dress", "blue", "spring", "wedding", "nice",
-     #"https://static.zara.net/assets/public/fae4/caf7/1aa542fdaa77/e414451025fc/01165231442-p/01165231442-p.jpg?ts=1761221594866&w=1024")
 ]
 
 # יצירת טבלה חדשה למשתמשים
+c.execute("DROP TABLE IF EXISTS users")
 c.execute("""
 CREATE TABLE users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

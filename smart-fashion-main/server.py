@@ -5,7 +5,8 @@ import hashlib
 import hmac
 import secrets
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlparse, parse_qs
+import mimetypes
+from urllib.parse import urlparse, parse_qs, unquote
 # הסרנו: from cgi import FieldStorage - אין צורך יותר כי אנחנו שולחים JSON
 # Base64 data is handled directly in the JSON payload
 
@@ -118,6 +119,26 @@ class MyServer(BaseHTTPRequestHandler):
              print(f"Error: {e}")
            return
         
+        # קבצים סטטיים מתיקיית assets (תמונות הבגדים)
+        if parsed.path.startswith("/assets/"):
+            print("IMAGE REQUEST:", parsed.path)
+            assets_root = os.path.realpath(os.path.join(BASE_DIR, "assets"))
+            full = os.path.realpath(os.path.join(assets_root, unquote(parsed.path[len("/assets/"):])))
+            # הגנה: לא לצאת מתיקיית assets
+            if full.startswith(assets_root + os.sep) and os.path.isfile(full):
+                ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
+                with open(full, "rb") as f:
+                    data = f.read()
+                self.send_response(200)
+                self.send_header("Content-type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            self.send_response(404)
+            self.end_headers()
+            return
+
         # API - חיפוש בגדים
         if parsed.path == "/api/search":
             self.send_response(200)

@@ -3,29 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <title>Smart Fashion Stylist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+    <nav class="nav">
         
-        <h1 id="home-link" style="cursor: pointer; margin: 0;">Smart Fashion Stylist</h1>
+        <h1 id="home-link">Smart Fashion Stylist</h1>
         
-        <div style="display: flex; gap: 10px; align-items: center;">
+        <div class="nav-actions">
             
             <button id="show-favorites-btn">
-                ❤️ My Favorites (<span id="favorites-count">0</span>)
+                My Favorites (<span id="favorites-count">0</span>)
             </button>
             
-            <button id="show-upload-modal-btn" title="Upload New Item" style="background: #4CAF50;">
-                ⬆️ Upload Item
+            <button id="show-upload-modal-btn" title="Upload New Item">
+                Upload Item
             </button>
             
-            <div id="user-info-container" style="display: flex; align-items: center; gap: 10px;">
-                <span id="logged-in-username" style="display: none; color: white; font-weight: bold;"></span>
-                <button id="logout-btn" style="display: none; background: #e91e63; padding: 5px 10px;">התנתק</button>
+            <div id="user-info-container" class="user-info">
+                <span id="logged-in-username"></span>
+                <button id="logout-btn">התנתק</button>
                 <button id="show-login-modal-btn" title="Login / Register"> 
                     Login
                 </button>
@@ -37,6 +41,11 @@
 </header>
 
 <main>
+
+<div class="intro">
+    <p class="eyebrow">Your personal stylist</p>
+    <p class="tagline">Dress for the day, <em>effortlessly.</em></p>
+</div>
 
 <section class="filters" id="filter-section">
 <form id="filterForm">
@@ -94,6 +103,8 @@
 
 </main>
 
+<footer>Smart Fashion Stylist &middot; picks outfits by season, event and weather</footer>
+
 <script src="script.js"></script>
 
 <div id="login-modal" class="modal">
@@ -115,7 +126,7 @@
             <button type="submit">Sign in</button>
         </form>
 
-        <form id="login-form" style="margin-top: 20px; border-top: 1px solid #333; padding-top: 20px;">
+        <form id="login-form">
             <h3>Login</h3>
             <input type="email" id="log-email" placeholder="Email" required>
             <input type="password" id="log-password" placeholder="password" required>

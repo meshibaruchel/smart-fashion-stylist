@@ -1,3 +1,5 @@
+const HEART = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8.2 3.4 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.2 0 4.9 3.2 3.8 6.2-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>';
+
 // פונקציה להפוך את אות ראשונה לגדולה
 function capitalizeType(type) {
     const types = {
@@ -60,12 +62,12 @@ async function handleSearch(e) {
                     <img src="${g.image_url}" alt="${g.name}" />
                     <h3>${g.name}</h3>
                     <p class="details">
-                        ${g.color} • ${g.season} • ${g.event_type}
+                        <span>${g.color}</span><span>${g.season}</span><span>${g.event_type}</span>
                     </p>
                     <button 
                         class="favorite-toggle-btn add ${isFavorite(g.id) ? 'is-fav' : ''}" 
                         data-id="${g.id}">
-                        ${isFavorite(g.id) ? '❤️ In Favorites' : '⭐ Add to Favorites'}
+                        ${isFavorite(g.id) ? 'In Favorites' : 'Add to Favorites'}
                     </button>
                 </div>
             `;
@@ -110,7 +112,7 @@ function displayFavorites() {
     const container = document.getElementById('results');
     
     document.querySelector('.filters').style.display = 'none';
-    container.innerHTML = '<h2>❤️ My Favorites</h2>'; 
+    container.innerHTML = '<h2>My Favorites</h2>'; 
 
     if (favorites.length === 0) {
         container.innerHTML += '<p>No items in your favorites yet.</p>';
@@ -124,10 +126,10 @@ function displayFavorites() {
                 <img src="${g.image_url}" alt="${g.name}" />
                 <h3>${g.name}</h3>
                 <p class="details">
-                    ${g.color} • ${g.season} • ${g.event_type}
+                    <span>${g.color}</span><span>${g.season}</span><span>${g.event_type}</span>
                 </p>
                 <button class="favorite-toggle-btn remove" data-id="${g.id}">
-                    ❌ Remove
+                    Remove
                 </button>
             </div>
         `;
@@ -308,9 +310,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 if (!isFavorite(itemId)) {
                     addToFavorites(itemData);
-                    alert('Added to favorites ❤️');
+                    alert('Added to favorites');
                 } else {
-                    alert('Item is already in favorites! ⭐');
+                    alert('Item is already in favorites');
                 }
                 handleSearch(); // רענון המונה והטקסט
             }
