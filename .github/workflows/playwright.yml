@@ -82,8 +82,8 @@ jobs:
           code=$(curl -s -o "$RUNNER_TEMP/seed.json" -w '%{http_code}' \
             -X POST http://localhost:8080/api/register \
             --data-urlencode 'username=ci_login_test' \
-            --data-urlencode 'email=meshi172.bro@gmail.com' \
-            --data-urlencode 'password=meshi172' \
+            --data-urlencode 'email=ci_login_test@example.com' \
+            --data-urlencode 'password=Test-Only-Pass-123' \
             --data-urlencode 'gender=female')
           echo "POST /api/register -> HTTP $code"
           case "$code" in
