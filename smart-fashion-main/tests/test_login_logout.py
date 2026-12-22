@@ -10,8 +10,8 @@ def test_login_and_logout_success(page: Page):
     page.get_by_role("button", name=re.compile("Login", re.IGNORECASE)).first.click()
     
     # 2. הזנת פרטי התחברות
-    page.locator("#log-email").fill("meshi172.bro@gmail.com")
-    page.locator("#log-password").fill("meshi172")
+    page.locator("#log-email").fill("ci_login_test@example.com")
+    page.locator("#log-password").fill("Test-Only-Pass-123")
     
     # 3. אישור הודעת ההצלחה (ה-Alert)
     page.once("dialog", lambda dialog: dialog.accept())
@@ -32,7 +32,7 @@ def test_login_wrong_password_edge_case(page: Page):
     page.get_by_role("button", name=re.compile("Login", re.IGNORECASE)).first.click()
     
     # הזנת מייל נכון אבל סיסמה שגויה
-    page.locator("#log-email").fill("meshi172.bro@gmail.com")
+    page.locator("#log-email").fill("ci_login_test@example.com")
     page.locator("#log-password").fill("wrong_password_123")
     
     # תפיסת הודעת השגיאה ב-Alert
